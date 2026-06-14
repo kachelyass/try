@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package mis.v1;
+
+option go_package = "github.com/example/marketplace-integration-service/api/proto/mis/v1;misv1";
+
+service MarketplaceIntegrationService {
+  rpc LinkExternalOrder(LinkExternalOrderRequest) returns (LinkExternalOrderResponse);
+  rpc GetSyncState(GetSyncStateRequest) returns (GetSyncStateResponse);
+  rpc MarkSyncFailed(MarkSyncFailedRequest) returns (MarkSyncFailedResponse);
+}
+
+message LinkExternalOrderRequest {
+  string idempotency_key = 1;
+  string marketplace = 2;
+  string external_order_id = 3;
+  string crm_order_id = 4;
+  string actor = 5;
+}
+
+message LinkExternalOrderResponse {
+  string link_id = 1;
+  string status = 2;
+  bool replayed = 3;
+}
+
+message GetSyncStateRequest {
+  string marketplace = 1;
+  string external_order_id = 2;
+}
+
+message GetSyncStateResponse {
+  string marketplace = 1;
+  string external_order_id = 2;
+  string crm_order_id = 3;
+  string status = 4;
+  string normalized_error_code = 5;
+  string normalized_error_message = 6;
+}
+
+message MarkSyncFailedRequest {
+  string idempotency_key = 1;
+  string marketplace = 2;
+  string external_order_id = 3;
+  string raw_error = 4;
+  string actor = 5;
+}
+
+message MarkSyncFailedResponse {
+  string status = 1;
+  bool replayed = 2;
+}

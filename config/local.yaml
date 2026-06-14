@@ -1,0 +1,36 @@
+app:
+  name: marketplace-integration-service
+  env: local
+  log_level: debug
+
+http:
+  addr: ":8080"
+
+grpc:
+  addr: ":9090"
+
+metrics:
+  addr: ":9100"
+
+pprof:
+  addr: ":6060"
+
+logstash:
+  addr: ""
+
+postgres:
+  dsn: "postgres://mis:mis@localhost:5432/mis?sslmode=disable"
+  max_conns: 10
+  min_conns: 2
+
+redis:
+  addr: "localhost:6379"
+  db: 0
+  idempotency_ttl: "24h"
+
+kafka:
+  brokers:
+    - "localhost:19092"
+  client_id: "marketplace-integration-service"
+  order_linked_topic: "mis.order-linked.v1"
+  sync_failed_topic: "mis.sync-failed.v1"

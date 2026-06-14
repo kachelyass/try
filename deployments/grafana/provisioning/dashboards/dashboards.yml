@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: service-dashboards
+    orgId: 1
+    folder: Marketplace Integration
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards
